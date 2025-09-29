@@ -10,7 +10,13 @@ const products = [
 
 export default function App() {
   const [addedProducts, setAddedProducts] = useState([])
+
+
+
   const updateProductQuantity = (name, quantity) => {
+    if(quantity < 1 || isNaN(quantity)){
+      return
+    }
     setAddedProducts(curr => curr.map(p => p.name === name ? {...p, quantity} : p ))
   }
   const addToCart = (product) => {
@@ -42,11 +48,19 @@ setAddedProducts(curr => curr.filter(p => p.name !== product.name))
         <>
         <ul>
           {addedProducts.map((item, index) => (
-            <li key={index}>{item.name} - {item.price} * {item.quantity}</li>
+            <li key={index}> <p>
+              <input 
+              type="number"
+              value={item.quantity}
+              onChange={e => updateProductQuantity(item.name, parseInt(e.target.value))}
+              />
+              
+              </p>
+              {item.name} - {item.price} * {item.quantity}</li>
             
           ))}
           <h3>Totale: {totalPay.toFixed(2)} euro</h3>
-        </ul>
+        </ul> 
         </>
       )}
     </div>
